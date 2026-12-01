@@ -6,7 +6,7 @@ import { ref } from 'vue';
 // ---------------------------------------------------------------------------------------
 
 export let moviesData = ref([]);
-export let movieDetaults = ref(undefined);
+export let movieDetails = ref(undefined);
 
 export let hasEverythingLoaded = true;
 
@@ -66,7 +66,7 @@ export function loadMovieDetails(title)
     fetch(`${API_URL}&t=${title}`)
         .then(data => data.json())
         .then(data => {
-            movieDetaults.value = {
+            movieDetails.value = {
                 title: data.Title,
                 duration: data.Runtime,
                 type: data.Type,
@@ -78,7 +78,8 @@ export function loadMovieDetails(title)
                 rating: data.imdbRating,
                 votes: data.imdbVotes,
                 website: data.Website,
-                rated: data.Rated
+                rated: data.Rated,
+                description: data.Plot
             };
         });
 }
@@ -87,4 +88,4 @@ export function loadMovieDetails(title)
  * Cleans all the details
  * @author Álvaro Fernández Barrero 
  */
-const cleanDetails = () =>  movieDetaults.value = undefined;
+const cleanDetails = () =>  movieDetails.value = undefined;

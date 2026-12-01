@@ -7,7 +7,7 @@
     import SearchBar from "./components/SearchBar.vue";
     import Details from "./components/Details.vue";
 
-    import { moviesData, loadMovieDetails } from "./scripts/moviesLoader.js";
+    import { movieDetails, moviesData, loadMovieDetails } from "./scripts/moviesLoader.js";
 </script>
 
 <!------------------------------------------------------------
@@ -19,11 +19,11 @@
         <h1>Duckflix</h1>
         <SearchBar/>
     </header>
+    
+    <Details/>
 
     <main>
-        <Details/>
-        
-        <div id="cards-container">
+        <article v-if="!movieDetails" id="cards-container">
             <Card
                 v-if="moviesData.length > 0"
                 v-for="movieData of moviesData"
@@ -31,8 +31,8 @@
                 :thumbnail="movieData.thumbnail" :title="movieData.title" :genre="movieData.genre" :year="movieData.year"
                 @click="loadMovieDetails(movieData.title)"
             />
-            <h3 v-else>No data found</h3>
-        </div>
+            <p v-else>No data found</p>
+        </article>
     </main>
 
     <footer>

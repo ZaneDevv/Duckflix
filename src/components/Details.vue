@@ -3,7 +3,8 @@
 ------------------------------------------------------------->
 
 <script setup>
-    import { movieDetaults } from "../scripts/moviesLoader.js";
+    import { movieDetails } from "../scripts/moviesLoader.js";
+    import { formatDurationString } from "../scripts/durationFormatter.js";
 </script>
 
 <!------------------------------------------------------------
@@ -11,11 +12,18 @@
 ------------------------------------------------------------->
 
 <template>
-    <div v-if="movieDetaults" id="details-menu" class="hidded-menu">
-        <img :src="movieDetaults.thumbnail">
-        <h2>{{ movieDetaults.title }}</h2>
-        <p>{{ movieDetaults.year }}</p>
-    </div>
+    <article v-if="movieDetails" id="details-menu" class="hidded-menu">
+        <img :src="movieDetails.thumbnail">
+
+        <section>
+            <h2>{{ movieDetails.title }}</h2>
+            <p>{{ movieDetails.year }}, {{ formatDurationString(movieDetails.duration) }}</p>
+
+            <hr/>
+            
+            <p>{{ movieDetails.description }}</p>
+        </section>
+    </article>
 </template>
 
 <!------------------------------------------------------------
@@ -24,16 +32,31 @@
 
 <style scoped>
     #details-menu {
-        position: absolute;
+        overflow-x: hidden;
+        overflow-y: scroll;
+
+        position: fixed;
 
         background-color: white;
 
-        border: 1px solid black;
-        border-radius: 15px;
+        top: 0;
 
-        width: 80%;
+        width: 100%;
+        height: 100%;
+        
+        z-index: 100;
 
-        margin-left: auto;
-        margin-right: auto;
+        padding: 1rem;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #details-menu > img {
+        width: 100%;
+        max-width: 200px;
+
+        border-radius: 5px;
     }
 </style>

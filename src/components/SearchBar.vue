@@ -16,12 +16,12 @@
 ------------------------------------------------------------->
 
 <template>
-    <div id="searcher">
+    <article id="searcher">
         <input id="seaching-input" type="text" placeholder="Search..." @input="loadMovies()">
         <button id="search" title="Search" @click="loadMovies()">
             <img alt="Search" src="/search.svg" @error="setDefaultImage()">
         </button>
-    </div>
+    </article>
     
     <select id="type-to-search" @change="loadMovies()">
         <option selected value="movie">Movies</option>
