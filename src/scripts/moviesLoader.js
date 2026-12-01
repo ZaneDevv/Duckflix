@@ -68,18 +68,24 @@ export function loadMovieDetails(title)
         .then(data => {
             movieDetails.value = {
                 title: data.Title,
-                duration: data.Runtime,
-                type: data.Type,
-                year: data.Year,
                 thumbnail: data.Poster,
-                language: data.Language,
+
+                duration: data.Runtime,
+                year: data.Year,
+                
                 genre: data.Genre,
+                type: data.Type,
+
+                language: data.Language,
                 director: data.director,
+
                 rating: data.imdbRating,
                 votes: data.imdbVotes,
-                website: data.Website,
                 rated: data.Rated,
-                description: data.Plot
+                
+                description: data.Plot,
+
+                website: data.Website,
             };
         });
 }
@@ -88,4 +94,4 @@ export function loadMovieDetails(title)
  * Cleans all the details
  * @author Álvaro Fernández Barrero 
  */
-const cleanDetails = () =>  movieDetails.value = undefined;
+export const clearDetails = () =>  movieDetails.value = undefined;

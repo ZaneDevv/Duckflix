@@ -23,7 +23,7 @@
     <Details/>
 
     <main>
-        <article v-if="!movieDetails" id="cards-container">
+        <article id="cards-container">
             <Card
                 v-if="moviesData.length > 0"
                 v-for="movieData of moviesData"

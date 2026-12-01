@@ -13,6 +13,7 @@ const CHARACTER_CODE_9 = 0x39;
  * Extracts the number from the given string
  * @param {String} durationString Duration string in minutes 
  * @returns The given minutes as a number
+ * @author Álvaro Fernández Barrero 
  */
 function extractNumberFromDuration(durationString)
 {
@@ -36,6 +37,7 @@ function extractNumberFromDuration(durationString)
  * Formats into H:MM the duration string given assuming the number to be minutes
  * @param {String} durationString Duration string in minutes 
  * @returns Duration in H:MM format
+ * @author Álvaro Fernández Barrero 
  */
 export function formatDurationString(durationString)
 {

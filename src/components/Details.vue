@@ -3,8 +3,28 @@
 ------------------------------------------------------------->
 
 <script setup>
-    import { movieDetails } from "../scripts/moviesLoader.js";
+    import { movieDetails, clearDetails } from "../scripts/moviesLoader.js";
     import { formatDurationString } from "../scripts/durationFormatter.js";
+
+    // ---------------------------------------------------------------------------------------
+    // METHODS
+    // ---------------------------------------------------------------------------------------
+
+    /**
+     * Takes a string with words/sentences separated by commans and stores them in an array
+     * @param stringList String with a list of words/sentences to split
+     * @returns An array with all the words/sentences separated by commas in the given string
+     * @author Álvaro Fernández Barrero
+     */
+    const splitStringList = stringList => stringList.split(", ");
+
+    /**
+     * Checks if the given string has content. In other words, checks if the text is not N/A
+     * @param string String to check if has content
+     * @returns True if the string has content, false otherwise
+     * @author Álvaro Fernández Barrero
+     */
+    const doesDataExist = string => string.trim().toUpperCase() !== "N/A";
 </script>
 
 <!------------------------------------------------------------
@@ -12,16 +32,27 @@
 ------------------------------------------------------------->
 
 <template>
-    <article v-if="movieDetails" id="details-menu" class="hidded-menu">
-        <img :src="movieDetails.thumbnail">
+    <article v-if="movieDetails" id="details-menu">
+        <button id="close-details-button" @click="clearDetails()">X</button>
+        <img :src="movieDetails.thumbnail" :alt="movieDetails.title + '\'s poster'">
 
         <section>
             <h2>{{ movieDetails.title }}</h2>
-            <p>{{ movieDetails.year }}, {{ formatDurationString(movieDetails.duration) }}</p>
+
+            <ul v-if="doesDataExist(movieDetails.genre)" id="genre-list">
+                <li v-for="genre of splitStringList(movieDetails.genre)">{{ genre }}</li>
+            </ul>
+            
+            <p v-if="doesDataExist(movieDetails.year)">Year: {{ movieDetails.year }}</p>
+            <p v-if="doesDataExist(movieDetails.duration)">Durration: {{ formatDurationString(movieDetails.duration) }}</p>
+            <p v-if="doesDataExist(movieDetails.language)">Languages: {{ movieDetails.language }}</p>
+            <p v-if="doesDataExist(movieDetails.rating)">Rating: {{ movieDetails.rating }} <span v-if="doesDataExist(movieDetails.votes)">({{ movieDetails.votes }})</span></p>
+            <p v-if="doesDataExist(movieDetails.rated)">Rated: {{ movieDetails.rated }}</p>
 
             <hr/>
             
-            <p>{{ movieDetails.description }}</p>
+            <p v-if="doesDataExist(movieDetails.description)">{{ movieDetails.description }}</p>
+            <p v-else>No description available</p>
         </section>
     </article>
 </template>
@@ -52,11 +83,52 @@
         flex-direction: column;
         align-items: center;
     }
+
+    #close-details-button {
+        position: absolute;
+
+        right: 0;
+        top: 0;
+
+        padding: 1rem;
+
+        font-size: 2rem;
+
+        background-color: transparent;
+        border: 0
+    }
     
     #details-menu > img {
         width: 100%;
         max-width: 200px;
 
         border-radius: 5px;
+    }
+
+    #genre-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        list-style: none;
+
+        margin: 0.5rem;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    #genre-list li:not(#genre-list li:first-child)::before {
+        content: "|";
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+
+    #details-menu > section hr {
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    #details-menu > section p span {
+        opacity: 0.5;
     }
 </style>
