@@ -7,7 +7,7 @@
     // PROPERTIES
     // -------------------------------------------------------------------
 
-    defineProps(["thumbnail", "title", "genre"]);
+    defineProps(["thumbnail", "title", "genre", "year"]);
 
     // -------------------------------------------------------------------
     // PARAMETERS
@@ -39,6 +39,7 @@
 
         <h3>{{ limitTitle(title)}}</h3>
         <p>{{ capitalizeFirst(genre) }}</p>
+        <p class="year-text">{{ year }}</p>
     </article>
 </template>
 
@@ -69,6 +70,10 @@
 
     .card p {
         opacity: 0.7;
+    }
+
+    .year-text {
+        font-size: 0.8rem;
     }
 
     @keyframes hover-image-animation {

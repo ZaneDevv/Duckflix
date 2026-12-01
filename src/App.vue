@@ -4,7 +4,9 @@
 
 <script setup>
     import Card from "./components/Card.vue";
-    import { moviesData, loadMovies } from "./scripts/moviesLoader.js";
+    import SearchBar from "./components/SearchBar.vue";
+
+    import { moviesData } from "./scripts/moviesLoader.js";
 </script>
 
 <!------------------------------------------------------------
@@ -14,21 +16,17 @@
 <template>
     <header>
         <h1>Duckflix</h1>
-
-        <div id="searcher">
-            <input id="seaching-input" type="text" placeholder="Search..." onerror="setDefaultImage()" @input="loadMovies()">
-            <button id="search" title="Search" @click="loadMovies()">
-                <img alt="Search" src="/search.svg">
-            </button>
-        </div>
+        <SearchBar/>
     </header>
 
     <main>
         <div id="cards-container">
             <Card
+                v-if="moviesData.length > 0"
                 v-for="movieData of moviesData"
-                :key="movieData.id" :thumbnail="movieData.thumbnail" :title="movieData.title" :genre="movieData.genre"
+                :key="movieData.id" :thumbnail="movieData.thumbnail" :title="movieData.title" :genre="movieData.genre" :year="movieData.year"
             />
+            <h3 v-else>No data found</h3>
         </div>
     </main>
 

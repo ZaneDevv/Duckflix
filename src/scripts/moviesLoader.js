@@ -9,6 +9,7 @@ export let moviesData = ref([]);
 
 let page = 1;
 let lastName = "";
+let lastType = "";
 
 // ---------------------------------------------------------------------------------------
 // METHODS
@@ -20,24 +21,29 @@ let lastName = "";
  */
 export function loadMovies()
 {
-    const name = document.getElementById("seaching-input").value.trim();
+    const searchingInput = document.getElementById("seaching-input").value;
+    const name = searchingInput.trim();
 
-    if (lastName !== name)
+    const searchingType = document.getElementById("type-to-search").value;
+
+    if (lastName !== name || lastType !== searchingType)
     {
         page = 1;
         moviesData.value = [];
     }
 
     lastName = name;
+    lastType = searchingType;
 
-    fetch(`${API_URL}&s=${name}&page=${page++}`)
+    fetch(`${API_URL}&s=${name}&page=${page++}&type=${searchingType}`)
         .then(data => data.json())
         .then(data => {
             for (const cardData of data.Search)
                 moviesData.value.push({
                     title: cardData.Title,
                     thumbnail: cardData.Poster,
-                    genre: cardData.Type
+                    genre: cardData.Type,
+                    year: cardData.Year
                 });
         })
         .catch(console.warn);

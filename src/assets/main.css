@@ -10,9 +10,3 @@
 
 @import url(./layout/header.css);
 @import url(./layout/cards_container.css);
-
-/* --------------------------------------------------
-    ELEMENTS
--------------------------------------------------- */
-
-@import url(./elements/search_bar.css);
