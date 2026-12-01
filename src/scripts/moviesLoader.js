@@ -6,6 +6,9 @@ import { ref } from 'vue';
 // ---------------------------------------------------------------------------------------
 
 export let moviesData = ref([]);
+export let movieDetaults = ref(undefined);
+
+export let hasEverythingLoaded = true;
 
 let page = 1;
 let lastName = "";
@@ -35,6 +38,8 @@ export function loadMovies()
     lastName = name;
     lastType = searchingType;
 
+    hasEverythingLoaded = false;
+
     fetch(`${API_URL}&s=${name}&page=${page++}&type=${searchingType}`)
         .then(data => data.json())
         .then(data => {
@@ -45,6 +50,41 @@ export function loadMovies()
                     genre: cardData.Type,
                     year: cardData.Year
                 });
+            
+            hasEverythingLoaded = true;
         })
         .catch(console.warn);
 }
+
+/**
+ * Loads the details of given movie
+ * @param {String} title Movie's title to search for 
+ * @author Álvaro Fernández Barrero
+ */
+export function loadMovieDetails(title)
+{
+    fetch(`${API_URL}&t=${title}`)
+        .then(data => data.json())
+        .then(data => {
+            movieDetaults.value = {
+                title: data.Title,
+                duration: data.Runtime,
+                type: data.Type,
+                year: data.Year,
+                thumbnail: data.Poster,
+                language: data.Language,
+                genre: data.Genre,
+                director: data.director,
+                rating: data.imdbRating,
+                votes: data.imdbVotes,
+                website: data.Website,
+                rated: data.Rated
+            };
+        });
+}
+
+/**
+ * Cleans all the details
+ * @author Álvaro Fernández Barrero 
+ */
+const cleanDetails = () =>  movieDetaults.value = undefined;

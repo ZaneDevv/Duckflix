@@ -7,7 +7,7 @@
 
     function setDefaultImage()
     {
-        console.error("A");
+        console.log("A");
     }
 </script>
 
@@ -17,9 +17,9 @@
 
 <template>
     <div id="searcher">
-        <input id="seaching-input" type="text" placeholder="Search..." onerror="setDefaultImage()" @input="loadMovies()">
+        <input id="seaching-input" type="text" placeholder="Search..." @input="loadMovies()">
         <button id="search" title="Search" @click="loadMovies()">
-            <img alt="Search" src="/search.svg">
+            <img alt="Search" src="/search.svg" @error="setDefaultImage()">
         </button>
     </div>
     
