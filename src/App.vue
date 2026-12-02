@@ -7,7 +7,7 @@
     import SearchBar from "./components/SearchBar.vue";
     import Details from "./components/Details.vue";
 
-    import { moviesData, loadMovieDetails } from "./scripts/moviesLoader.js";
+    import { moviesData } from "./scripts/moviesLoader.js";
 </script>
 
 <!------------------------------------------------------------
@@ -29,7 +29,6 @@
                 v-for="movieData of moviesData"
                 :key="movieData.id"
                 :thumbnail="movieData.thumbnail" :title="movieData.title" :genre="movieData.genre" :year="movieData.year"
-                @click="loadMovieDetails(movieData.title)"
             />
         </article>
     </main>
