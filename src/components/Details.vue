@@ -130,9 +130,37 @@
     #details-menu > section hr {
         margin-top: 1rem;
         margin-bottom: 1rem;
+
+        border-color: var(--accent-primary);
     }
 
     #details-menu > section p span {
-        color: var(--text-muted)
+        color: var(--text-muted);
+    }
+
+    @media (min-width: 768px)
+    {
+        #details-menu {
+            max-width: 1000px;
+            max-height: 600px;
+            width: calc(100% - 5rem);
+            height: calc(100% - 5rem);
+            aspect-ratio: 1 / 2;
+
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            border-radius: 15px;
+            border: 3px solid var(--border-primary);
+
+            display: flex;
+            flex-direction: row;
+            gap: 1rem;
+        }
+
+        #details-menu > section {
+            width: 100%;
+        }
     }
 </style>

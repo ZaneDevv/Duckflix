@@ -78,6 +78,7 @@
     }
 
     #no-data-found::before {
+        max-width: 500px;
         width: 50%;
         height: auto;
         aspect-ratio: 1 / 1;
@@ -87,6 +88,8 @@
 
     #no-data-found {
         text-align: center;
+        font-size: 2rem;
+
         width: 100%;
     }
 
@@ -99,8 +102,7 @@
         gap: 10px
     }
 
-    @media (min-width: 414px)
-    {
+    @media (min-width: 414px) {
         #cards-container {
             grid-template-columns: repeat(3, 1fr);
         }
@@ -111,8 +113,7 @@
         }
     }
 
-    @media (min-width: 768px)
-    {
+    @media (min-width: 768px) {
         #cards-container {
             grid-template-columns: repeat(5, 1fr);
         }
@@ -121,5 +122,12 @@
             flex-direction: row;
             justify-content: space-between;
         }   
+
+        #no-data-found {
+            text-align: center;
+            font-size: 3rem;
+
+            width: 100%;
+        }
     }
 </style>
