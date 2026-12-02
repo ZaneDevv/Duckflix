@@ -4,11 +4,6 @@
 
 <script setup>
     import { loadMovies } from "../scripts/moviesLoader.js";
-
-    function setDefaultImage()
-    {
-        console.log("A");
-    }
 </script>
 
 <!------------------------------------------------------------
@@ -19,7 +14,7 @@
     <article id="searcher">
         <input id="seaching-input" type="text" placeholder="Search..." @input="loadMovies()">
         <button id="search" title="Search" @click="loadMovies()">
-            <img alt="Search" src="/search.svg" @error="setDefaultImage()">
+            <img alt="Search" src="/search.svg">
         </button>
     </article>
     
