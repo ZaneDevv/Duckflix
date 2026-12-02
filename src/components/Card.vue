@@ -65,9 +65,10 @@
     <article :title="title" class="card">
         <img :src="thumbnail" :alt="title + '\'s postal'" @error="setUnknownThumbnailImage">
 
-        <h3>{{ limitTitle(title)}}</h3>
-        <p>{{ capitalizeFirst(genre) }}</p>
-        <p class="year-text">{{ year }}</p>
+        <section>
+            <h3>{{ limitTitle(title)}}</h3>
+            <p>{{ capitalizeFirst(genre) }} &bull; {{ year }}</p>
+        </section>
     </article>
 </template>
 
@@ -77,40 +78,46 @@
 
 <style scoped>
     .card {
+        cursor: pointer;
+
+        background-color: var(--background-tertiary);
+
         display: flex;
         flex-direction: column;
         justify-content: center;
+
+        border-radius: 15px;
+        border: 3px solid var(--border-primary);
+
+        overflow: hidden;
+
+        transition: transform 100ms ease-in-out,
+                    border-color 100ms ease-in-out,
+                    box-shadown 100ms ease-in-out;
+
+        box-shadow: var(--shadow-card);
     }
 
     .card:hover {
-        cursor: pointer
+        box-shadow: var(--shadow-hover);
+        border-color: var(--border-hover);
+        transform: scale(1.02);
     }
 
     .card img {
         width: 100%;
-        border-radius: 15px;
     }
 
-    .card:hover img {
-        transform: scale(1.02);
-        animation: 100ms hover-image-animation ease-in-out;
+
+    .card section {
+        padding: 1rem;
+    }
+
+    .card h3 {
+        color: var(--text-primary);
     }
 
     .card p {
-        opacity: 0.7;
-    }
-
-    .year-text {
-        font-size: 0.8rem;
-    }
-
-    @keyframes hover-image-animation {
-        from {
-            transform: scale(1);
-        }
-
-        to {
-            transform: scale(1.02);
-        }
+        color: var(--text-secondary);
     }
 </style>

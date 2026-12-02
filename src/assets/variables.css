@@ -1,0 +1,22 @@
+:root {
+    --background-primary: #080C10;
+    --background-secondary: #13181E;
+    --background-tertiary: #1C232B;
+
+    --accent-primary: #FFC107;
+    --accent-hover: #FFD54F;
+    --accent-active: #E5A900;
+    --accent-transparent: rgba(255, 193, 7, 0.12);
+
+    --text-primary: #F5F5F5;
+    --text-secondary: #A4A9B2;
+    --text-muted: #717780;
+    --text-inverse: #080C10;
+
+    --border-primary: #303840;
+    --border-hover: #535C66;
+    --border-focus: var(--accent-primary);
+
+    --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.25);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.45);
+}

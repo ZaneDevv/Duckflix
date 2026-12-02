@@ -68,7 +68,7 @@
 
         position: fixed;
 
-        background-color: white;
+        background-color: var(--background-primary);
 
         top: 0;
 
@@ -95,7 +95,11 @@
         font-size: 2rem;
 
         background-color: transparent;
-        border: 0
+        border: 0;
+
+        color: var(--accent-primary);
+
+        cursor: pointer
     }
     
     #details-menu > img {
@@ -118,9 +122,9 @@
     }
 
     #genre-list li:not(#genre-list li:first-child)::before {
-        content: "|";
-        margin-left: 1rem;
-        margin-right: 1rem;
+        content: "\2022";
+        margin-left: 0.5rem;
+        margin-right: 0.5rem;
     }
 
     #details-menu > section hr {
@@ -129,6 +133,6 @@
     }
 
     #details-menu > section p span {
-        opacity: 0.5;
+        color: var(--text-muted)
     }
 </style>

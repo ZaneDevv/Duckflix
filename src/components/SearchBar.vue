@@ -34,8 +34,10 @@
         max-width: 500px;
         width: 100%;
 
-        border-radius: 1rem;
-        border: 1px solid black;
+        background-color: var(--background-secondary);
+
+        border-radius: 2rem;
+        border: 3px solid var(--border-primary);
 
         overflow: hidden;
 
@@ -45,6 +47,8 @@
     }
 
     #searcher input[type="text"] {
+        color: var(--text-primary);
+
         padding-left: 0.5rem;
 
         position: absolute;
@@ -69,6 +73,8 @@
         right: 0;
         width: 25px;
 
+        cursor: pointer;
+
         border: 0
     }
 
@@ -76,8 +82,49 @@
         width: 100%;
         height: 100%;
     }
+    #type-to-search {
+        appearance: none;
+        -webkit-appearance: none;
 
-    #searcher button:hover {
-        cursor: pointer
+        background-color: var(--background-primary);
+        color: var(--text-primary);
+
+        font-weight: 600;
+
+        padding: 0.65rem 2.5rem 0.65rem 1.25rem;
+
+        border-radius: 2rem;
+        border: 1px solid var(--accent-primary);
+
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5F5F5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 0.75rem center;
+        background-size: 1.2rem;
+
+        cursor: pointer;
+
+        transition: background-color 200ms ease,
+                    border-color 200ms ease,
+                    color 200ms ease,
+                    box-shadow 200ms ease;
+    }
+
+    #type-to-search:hover {
+        background-color: var(--accent-transparent);
+        border-color: var(--accent-hover);
+        color: var(--accent-primary);
+    }
+
+    #type-to-search:focus {
+        outline: none;
+    }
+
+    #type-to-search:focus-visible {
+        box-shadow: 0 0 0 3px var(--accent-transparent);
+    }
+
+    #type-to-search option {
+        background-color: var(--background-secondary);
+        color: var(--text-primary);
     }
 </style>
