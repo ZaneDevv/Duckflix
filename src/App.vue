@@ -3,11 +3,20 @@
 ------------------------------------------------------------->
 
 <script setup>
-    import Card from "./components/Card.vue";
+    import CardContainer from "./components/CardContainer.vue";
     import SearchBar from "./components/SearchBar.vue";
     import Details from "./components/Details.vue";
 
     import { moviesData } from "./scripts/moviesLoader.js";
+    import { changePage, currentPage, Pages } from "./scripts/page.js";
+
+    /**
+     * Gets the class name for the given page's button according to if it is activated
+     * @param {Number} targetPage Page to check whether is activated 
+     * @returns The corresponding class name
+     * @author Álvaro Fernández Barrero
+     */
+    const getClassNameForPageSelectors = targetPage => currentPage.value === targetPage ? 'selectedPage' : 'unselectedPage';
 </script>
 
 <!------------------------------------------------------------
@@ -16,21 +25,26 @@
 
 <template>
     <header>
-        <h1>Duckflix</h1>
-        <SearchBar/>
+        <article>
+            <h1>Duckflix</h1>
+            <SearchBar/>
+        </article>
+
+        <nav>
+            <ul>
+                <li v-for="(pageValue, pageName) in Pages">
+                    <button :title="pageName" :class="getClassNameForPageSelectors(pageValue)" @click="changePage(pageValue)">{{ pageName }}</button>
+                </li>
+            </ul>
+        </nav>
     </header>
     
     <Details/>
 
     <main>
         <p v-if="moviesData.length === 0" id="no-data-found">No data found!</p>
-        <article id="cards-container">
-            <Card
-                v-for="movieData of moviesData"
-                :key="movieData.id"
-                :thumbnail="movieData.thumbnail" :title="movieData.title" :genre="movieData.genre" :year="movieData.year"
-            />
-        </article>
+
+        <CardContainer v-if="currentPage === Pages.Movies" :movies="moviesData" />
     </main>
 
     <footer>
@@ -43,7 +57,7 @@
 ------------------------------------------------------------->
 
 <style scoped>
-    header, footer {
+    header > article, footer {
         padding: 1rem;
 
         display: flex;
@@ -52,12 +66,12 @@
         align-items: center;
     }
 
-    header > h1 {
+    header h1 {
         vertical-align: center;
         width: fit-content;
     }
 
-    header > h1::before, #no-data-found::before {
+    header h1::before, #no-data-found::before {
         content: ' ';
 
         display: block;
@@ -69,11 +83,43 @@
         background-repeat: no-repeat;
     }
 
-    header > h1::before {
+    header h1::before {
         width: 50px;
         height: 50px;
         
         background-image: url('/favicon.png');
+    }
+
+    header > nav {
+        width: 100%;
+        margin: 0;
+    }
+
+    header > nav ul {
+        list-style: none;
+
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header > nav button {
+        background-color: transparent;
+        border: 0;
+
+        font-size: 1.5rem;
+
+        width: 100%;
+        height: 35px;
+
+        color: var(--text-primary);
+
+        text-align: center;
+
+        cursor: pointer
+    }
+
+    .selectedPage {
+        border-bottom: 3px solid var(--accent-primary);
     }
 
     #no-data-found::before {
@@ -92,32 +138,15 @@
         width: 100%;
     }
 
-    #cards-container {
-        padding: 1rem;
-
-        display: grid;
-        grid-template-columns: 1fr;
-        
-        gap: 10px
-    }
-
     @media (min-width: 414px) {
-        #cards-container {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        header > h1::before {
+        header h1::before {
             display: inline-block;
             vertical-align: middle;
         }
     }
 
     @media (min-width: 768px) {
-        #cards-container {
-            grid-template-columns: repeat(5, 1fr);
-        }
-
-        header {
+        header article {
             flex-direction: row;
             justify-content: space-between;
         }   
