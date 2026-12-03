@@ -7,8 +7,10 @@
     import SearchBar from "./components/SearchBar.vue";
     import Details from "./components/Details.vue";
 
-    import { moviesData } from "./scripts/moviesLoader.js";
     import { changePage, currentPage, Pages } from "./scripts/page.js";
+
+    import { moviesData } from "./scripts/moviesLoader.js";
+    import { favouriteMovies } from "./scripts/favourites.js";
 
     /**
      * Gets the class name for the given page's button according to if it is activated
@@ -43,6 +45,7 @@
 
     <main>
         <CardContainer v-if="currentPage === Pages.Movies" :movies="moviesData" />
+        <CardContainer v-else :movies="favouriteMovies" />
     </main>
 
     <footer>

@@ -4,6 +4,7 @@
 
 <script>
     import { loadMovieDetails } from "../scripts/moviesLoader.js";
+    import { addFavourite } from "../scripts/favourites.js";
 
     // -------------------------------------------------------------------
     // SET UP
@@ -57,35 +58,15 @@
                 if (!image.src.endsWith(ERROR_IMAGE))
                     image.src = ERROR_IMAGE;
             }
-        
-            /**
-             * Checks if the given HTML element is a favourite button
-             * @param htmlElement HTML element to check if it is a favourite button
-             * @returns True if the given HTML element is a favourite button, false otherwise
-             * @author Álvaro Fernández Barrero
-             */
-            const isFavouriteButton = (htmlElement) => htmlElement.classList.contains("favourite-star") || htmlElement.parentElement.classList.contains("favourite-star");
-        
-            /**
-             * Shows the details of the given movie by its title
-             * @param event Click event's data object
-             * @param title Movie's title to show
-             * @author Álvaro Fernández Barrero
-             */
-            function showDetails(event, title)
-            {
-                if (!isFavouriteButton(event.target))
-                    loadMovieDetails(title);
-            }
 
             // -------------------------------------------------------------------
             // RETURN
             // -------------------------------------------------------------------
 
             return {
-                loadMovieDetails,
+                loadMovieDetails, addFavourite,
                 limitTitle, capitalizeFirst,
-                showDetails, setUnknownThumbnailImage
+                setUnknownThumbnailImage
             }
         }
     }
@@ -96,14 +77,14 @@
 ------------------------------------------------------------->
 
 <template>
-    <article :title="title" class="card" @click="event => showDetails(event, title)">
+    <article :title="title" class="card" @click="loadMovieDetails(title)">
         <img :src="thumbnail" :alt="title + '\'s postal'" @error="setUnknownThumbnailImage">
 
         <section>
             <h3>{{ limitTitle(title)}}</h3>
             <p>{{ capitalizeFirst(genre) }} &bull; {{ year }}</p>
 
-            <button title="Add to favourites" class="favourite-star">
+            <button title="Add to favourites" class="favourite-star" @click.prevent.stop="addFavourite(title)">
                 <img src="/star.svg" alt="Favourite">
             </button>
         </section>

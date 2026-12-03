@@ -61,37 +61,41 @@ export function loadMovies()
  * @param {String} title Movie's title to search for 
  * @author Álvaro Fernández Barrero
  */
-export function loadMovieDetails(title)
-{
-    fetch(`${API_URL}&t=${title}`)
-        .then(data => data.json())
-        .then(data => {
-            movieDetails.value = {
-                title: data.Title,
-                thumbnail: data.Poster,
+export const loadMovieDetails = async title => movieDetails.value = await getMovieDetails(title);
 
-                duration: data.Runtime,
-                year: data.Year,
-                
-                genre: data.Genre,
-                type: data.Type,
+/**
+ * Gets the details of given movie
+ * @param {String} title Movie's title to search for 
+ * @author Álvaro Fernández Barrero
+ */
+export const getMovieDetails = title => fetch(`${API_URL}&t=${title}`)
+    .then(data => data.json())
+    .then(data => {
+        return {
+            title: data.Title,
+            thumbnail: data.Poster,
 
-                language: data.Language,
-                director: data.director,
+            duration: data.Runtime,
+            year: data.Year,
+            
+            genre: data.Genre,
+            type: data.Type,
 
-                rating: data.imdbRating,
-                votes: data.imdbVotes,
-                rated: data.Rated,
-                
-                description: data.Plot,
+            language: data.Language,
+            director: data.director,
 
-                website: data.Website,
-            };
-        });
-}
+            rating: data.imdbRating,
+            votes: data.imdbVotes,
+            rated: data.Rated,
+            
+            description: data.Plot,
+
+            website: data.Website,
+        };
+    });
 
 /**
  * Cleans all the details
  * @author Álvaro Fernández Barrero 
  */
-export const clearDetails = () =>  movieDetails.value = undefined;
+export const clearDetails = () => movieDetails.value = undefined;
