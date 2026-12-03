@@ -42,8 +42,6 @@
     <Details/>
 
     <main>
-        <p v-if="moviesData.length === 0" id="no-data-found">No data found!</p>
-
         <CardContainer v-if="currentPage === Pages.Movies" :movies="moviesData" />
     </main>
 
@@ -67,27 +65,26 @@
     }
 
     header h1 {
-        vertical-align: center;
+        vertical-align: middle;
         width: fit-content;
     }
 
-    header h1::before, #no-data-found::before {
+    header h1::before {
         content: ' ';
-
-        display: block;
-
+    
+        display: inline-block;
+    
         margin-left: auto;
         margin-right: auto;
-
-        background-size: contain;
-        background-repeat: no-repeat;
-    }
-
-    header h1::before {
+    
         width: 50px;
         height: 50px;
         
         background-image: url('/favicon.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+
+        vertical-align: middle;
     }
 
     header > nav {
@@ -122,26 +119,9 @@
         border-bottom: 3px solid var(--accent-primary);
     }
 
-    #no-data-found::before {
-        max-width: 500px;
-        width: 50%;
-        height: auto;
-        aspect-ratio: 1 / 1;
-
-        background-image: url('/no_data_found.png');
-    }
-
-    #no-data-found {
-        text-align: center;
-        font-size: 2rem;
-
-        width: 100%;
-    }
-
     @media (min-width: 414px) {
         header h1::before {
             display: inline-block;
-            vertical-align: middle;
         }
     }
 
@@ -149,13 +129,6 @@
         header article {
             flex-direction: row;
             justify-content: space-between;
-        }   
-
-        #no-data-found {
-            text-align: center;
-            font-size: 3rem;
-
-            width: 100%;
         }
     }
 </style>

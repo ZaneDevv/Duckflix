@@ -4,6 +4,7 @@
 
 <script setup>
     import Card from "./Card.vue";
+    import NoDataFound from "./NoDataFound.vue";
 
     const properties = defineProps(["movies"]);
 </script>
@@ -13,13 +14,14 @@
 ------------------------------------------------------------->
 
 <template>
-    <article class="cards-container">
+    <article v-if="movies.length > 0" class="cards-container">
         <Card
             v-for="movieData of movies"
             :key="movieData.id"
             :thumbnail="movieData.thumbnail" :title="movieData.title" :genre="movieData.genre" :year="movieData.year"
         />
     </article>
+    <NoDataFound v-else message="No data found!" />
 </template>
 
 <!------------------------------------------------------------
