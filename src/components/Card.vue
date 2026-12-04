@@ -104,7 +104,7 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-
+        
         border-radius: 15px;
         border: 3px solid var(--border-primary);
 

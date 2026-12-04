@@ -35,7 +35,12 @@
         display: grid;
         grid-template-columns: 1fr;
         
-        gap: 10px
+        gap: 10px;
+
+        max-width: 1200px;
+
+        margin-left: auto;
+        margin-right: auto;
     }
 
     @media (min-width: 414px) {
