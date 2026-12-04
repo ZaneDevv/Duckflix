@@ -18,7 +18,7 @@
         <Card
             v-for="movieData of movies"
             :key="movieData.id"
-            :thumbnail="movieData.thumbnail" :title="movieData.title" :genre="movieData.genre" :year="movieData.year"
+            :thumbnail="movieData.thumbnail" :title="movieData.title" :type="movieData.type" :year="movieData.year"
         />
     </article>
     <NoDataFound v-else message="No data found!" />

@@ -47,7 +47,7 @@ export function loadMovies()
                 moviesData.value.push({
                     title: cardData.Title,
                     thumbnail: cardData.Poster,
-                    genre: cardData.Type,
+                    type: cardData.Type,
                     year: cardData.Year
                 });
             

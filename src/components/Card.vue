@@ -12,7 +12,7 @@
 
     export default
     {
-        props: ["thumbnail", "title", "genre", "year"],
+        props: ["thumbnail", "title", "type", "year"],
 
         setup()
         {
@@ -82,7 +82,7 @@
 
         <section>
             <h3>{{ limitTitle(title)}}</h3>
-            <p>{{ capitalizeFirst(genre) }} &bull; {{ year }}</p>
+            <p>{{ capitalizeFirst(type) }} &bull; {{ year }}</p>
 
             <button title="Add to favourites" class="favourite-star" @click.prevent.stop="addFavourite(title)">
                 <img src="/star.svg" alt="Favourite">
