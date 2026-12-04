@@ -12,7 +12,7 @@
 
     export default
     {
-        props: ["thumbnail", "title", "type", "year"],
+        props: ["id", "thumbnail", "title", "type", "year"],
 
         setup()
         {
@@ -77,14 +77,14 @@
 ------------------------------------------------------------->
 
 <template>
-    <article :title="title" class="card" @click="loadMovieDetails(title)">
+    <article :title="title" class="card" @click="loadMovieDetails(id)">
         <img :src="thumbnail" :alt="title + '\'s postal'" @error="setUnknownThumbnailImage">
 
         <section>
             <h3>{{ limitTitle(title)}}</h3>
             <p>{{ capitalizeFirst(type) }} &bull; {{ year }}</p>
 
-            <button title="Add to favourites" class="favourite-star" @click.prevent.stop="addFavourite(title)">
+            <button title="Add to favourites" class="favourite-star" @click.prevent.stop="addFavourite(id)">
                 <img src="/star.svg" alt="Favourite">
             </button>
         </section>

@@ -26,16 +26,16 @@ export function loadFavourites()
 
     if (typeof saved === "string")
     {
-        const movieTitles = data.split(SEPARATOR);
+        const movieIds = data.split(SEPARATOR);
 
-        for (const title of movieTitles)
-            addFavourite(title);
+        for (const id of moviesId)
+            addFavourite(id);
     }
 }
 
 /**
  * 
- * @param {String} title 
+ * @param {String} id 
  * @author Álvaro Fernández Barrero
  */
-export const addFavourite = async title => favouriteMovies.value.push(await getMovieDetails(title));
+export const addFavourite = async id => favouriteMovies.value.push(await getMovieDetails(id));

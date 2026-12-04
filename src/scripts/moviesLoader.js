@@ -45,6 +45,7 @@ export function loadMovies()
         .then(data => {
             for (const cardData of data.Search)
                 moviesData.value.push({
+                    id: cardData.imdbID,
                     title: cardData.Title,
                     thumbnail: cardData.Poster,
                     type: cardData.Type,
@@ -58,20 +59,22 @@ export function loadMovies()
 
 /**
  * Loads the details of given movie
- * @param {String} title Movie's title to search for 
+ * @param {String} id Movie's id to search for 
  * @author Álvaro Fernández Barrero
  */
-export const loadMovieDetails = async title => movieDetails.value = await getMovieDetails(title);
+export const loadMovieDetails = async id => movieDetails.value = await getMovieDetails(id);
 
 /**
  * Gets the details of given movie
- * @param {String} title Movie's title to search for 
+ * @param {String} id Movie's id to search for 
  * @author Álvaro Fernández Barrero
  */
-export const getMovieDetails = title => fetch(`${API_URL}&t=${title}`)
+export const getMovieDetails = id => fetch(`${API_URL}&i=${id}`)
     .then(data => data.json())
     .then(data => {
         return {
+            id: data.imdbID,
+
             title: data.Title,
             thumbnail: data.Poster,
 
