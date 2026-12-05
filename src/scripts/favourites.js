@@ -6,6 +6,7 @@ import { getMovieDetails } from "./moviesLoader.js";
 // ---------------------------------------------------------------------------------------
 
 const SEPARATOR = ";";
+const STORAGE_KEY = "favourites";
 
 // ---------------------------------------------------------------------------------------
 // VARIABLES
@@ -20,6 +21,22 @@ export let favouriteMovies = ref([]);
 // ---------------------------------------------------------------------------------------
 
 /**
+ * Checks whether the given ID is valid
+ * @param {String} id ID to check
+ * @returns True if the given ID is valid, false otherwise
+ * @author Álvaro Fernández Barrero
+ */
+const isValidId = id => id.length > 2 && id.toLowerCase().startsWith("tt");
+
+/**
+ * Checks whether the given saved data has movies
+ * @param {String} saved Saved movies
+ * @returns True if the given saved value has movies
+ * @author Álvaro Fernández Barrero
+ */
+const areThereMoviesInFavourites = saved => typeof saved === "string";
+
+/**
  * Loads all the favourites movies, showing them in the view. It is only fired once
  * @author Álvaro Fernández Barrero
  */
@@ -29,15 +46,15 @@ export function loadFavourites()
         return;
 
     wasFavouritesLoaded = true;
-    const saved = localStorage.getItem("favourites");
+    const saved = localStorage.getItem(STORAGE_KEY);
 
-    if (typeof saved === "string")
+    if (areThereMoviesInFavourites(saved))
     {
         const movieIds = saved.split(SEPARATOR);
 
         for (const id of movieIds)
         {
-            if (id.length > 0)
+            if (isValidId(id))
                 addFavouriteView(id);
         }
     }
@@ -48,15 +65,55 @@ export function loadFavourites()
  * @param {String} id Movie's ID to add
  * @author Álvaro Fernández Barrero
  */
-export const addFavouriteView = async id => favouriteMovies.value.push(await getMovieDetails(id));
+const addFavouriteView = async id => favouriteMovies.value.push(await getMovieDetails(id));
 
 /**
  * Adds a movie by its ID to the favourites section
  * @param {String} id Movie's ID to add
  * @author Álvaro Fernández Barrero
  */
-export async function addFavourite(id)
+async function addFavourite(id)
 {
-    localStorage.setItem("favourites", `${id}${SEPARATOR}${localStorage.getItem("favourites")}`);
+    if (!isValidId(id))
+        return;
+
+    localStorage.setItem(STORAGE_KEY, `${id}${SEPARATOR}${localStorage.getItem(STORAGE_KEY)}`);
     addFavouriteView(id);
+}
+
+/**
+ * Removes the given movie from the favourites section
+ * @param {String} id Movie's ID to remove
+ * @author Álvaro Fernández Barrero
+ */
+function removeFavourite(id)
+{
+    if (!isValidId(id))
+        return;
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!areThereMoviesInFavourites(saved))
+        return;
+
+    localStorage.setItem(STORAGE_KEY, saved.replace(id + SEPARATOR, ""));
+}
+
+/**
+ * Adds or removes the given movie to or from the favourites section
+ * @param {String} id Movie's ID
+ * @author Álvaro Fernández Barrero
+ */
+export const toggleFavourite = id => (isMovieInFavourites(id) ? removeFavourite : addFavourite)(id);
+
+/**
+ * Checks whether the given movie is in the favourites section
+ * @param {String} id Movie's ID to check if it is in the favourites
+ * @returns True if the given movie is in favourites, false otherwise
+ * @author Álvaro Fernández Barrero
+ */
+export function isMovieInFavourites(id)
+{
+    const favourites = localStorage.getItem(STORAGE_KEY);
+    return areThereMoviesInFavourites(favourites) && favourites.includes(id);
 }

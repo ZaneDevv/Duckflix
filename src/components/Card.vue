@@ -4,7 +4,7 @@
 
 <script>
     import { loadMovieDetails } from "../scripts/moviesLoader.js";
-    import { addFavourite } from "../scripts/favourites.js";
+    import { toggleFavourite, isMovieInFavourites } from "../scripts/favourites.js";
 
     // -------------------------------------------------------------------
     // SET UP
@@ -22,7 +22,8 @@
         
             const MAXIMUM_TITLE_CHARACTERS_TO_RENDER = 30;
         
-            const ERROR_IMAGE = `${import.meta.env.BASE_URL}failed_image.png`;
+            const PUBLIC_DIRECTORY = import.meta.env.BASE_URL;
+            const ERROR_IMAGE = `${PUBLIC_DIRECTORY}failed_image.png`;
         
             // -------------------------------------------------------------------
             // METHODS
@@ -64,7 +65,9 @@
             // -------------------------------------------------------------------
 
             return {
-                loadMovieDetails, addFavourite,
+                PUBLIC_DIRECTORY,
+                loadMovieDetails,
+                toggleFavourite, isMovieInFavourites,
                 limitTitle, capitalizeFirst,
                 setUnknownThumbnailImage
             }
@@ -84,8 +87,8 @@
             <h3>{{ limitTitle(title)}}</h3>
             <p>{{ capitalizeFirst(type) }} &bull; {{ year }}</p>
 
-            <button title="Add to favourites" class="favourite-star" @click.prevent.stop="addFavourite(id)">
-                <img src="/star.svg" alt="Favourite">
+            <button title="Add to favourites" class="favourite-star" @click.prevent.stop="toggleFavourite(id)">
+                <img :src="`${PUBLIC_DIRECTORY}${isMovieInFavourites(id) ? 'filled_star.svg' : 'star.svg'}`" alt="Favourite button">
             </button>
         </section>
     </article>
