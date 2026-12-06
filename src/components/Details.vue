@@ -24,7 +24,7 @@
      * @returns True if the string has content, false otherwise
      * @author Álvaro Fernández Barrero
      */
-    const doesDataExist = string => string.trim().toUpperCase() !== "N/A";
+    const doesDataExist = string => typeof string === "string" && string.trim().toUpperCase() !== "N/A";
 </script>
 
 <!------------------------------------------------------------
@@ -53,6 +53,10 @@
             
             <p v-if="doesDataExist(movieDetails.description)">{{ movieDetails.description }}</p>
             <p v-else>No description available</p>
+
+            <hr v-if="doesDataExist(movieDetails.website)"/>
+
+            <p v-if="doesDataExist(movieDetails.website)"><a title="Go to web page" :href="movieDetails.website" target="_blank">Visit here the official web site</a></p>
         </section>
     </article>
 </template>

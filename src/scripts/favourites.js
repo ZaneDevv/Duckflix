@@ -68,6 +68,30 @@ export function loadFavourites()
 const addFavouriteView = async id => favouriteMovies.value.push(await getMovieDetails(id));
 
 /**
+ * Removes the view in the favourite section of the given movie by its ID
+ * @param {String} id Movie's ID to remove visually from the favourite list
+ * @author Álvaro Fernández Barrero
+ */
+function removeFavouriteView(id)
+{
+    let removed = false;
+
+    for (let i = 0; !removed && i < favouriteMovies.value.length; i++)
+    {
+        const data = favouriteMovies.value[i];
+
+        if (data.id !== id)
+            continue;
+
+        removed = true;
+        
+        for (let j = i + 1; j < favouriteMovies.value.length; j++)
+            favouriteMovies.value[j - 1] = favouriteMovies.value[j];
+        favouriteMovies.value.pop();
+    }
+}
+
+/**
  * Adds a movie by its ID to the favourites section
  * @param {String} id Movie's ID to add
  * @author Álvaro Fernández Barrero
@@ -96,6 +120,7 @@ function removeFavourite(id)
     if (!areThereMoviesInFavourites(saved))
         return;
 
+    removeFavouriteView(id);
     localStorage.setItem(STORAGE_KEY, saved.replace(id + SEPARATOR, ""));
 }
 
