@@ -3,7 +3,7 @@
 ------------------------------------------------------------->
 
 <script setup>
-    import { loadMovies } from "../scripts/moviesLoader.js";
+    import { loadMovies, searchingInput, searchingType } from "../scripts/moviesLoader.js";
 </script>
 
 <!------------------------------------------------------------
@@ -12,13 +12,13 @@
 
 <template>
     <article id="searcher">
-        <input id="seaching-input" type="text" placeholder="Search..." @input="loadMovies()">
+        <input v-model="searchingInput" id="seaching-input" type="text" placeholder="Search..." @input="loadMovies()">
         <button id="search" title="Search" @click="loadMovies()">
             <img alt="Search" src="/search.svg">
         </button>
     </article>
     
-    <select id="type-to-search" @change="loadMovies()">
+    <select v-model="searchingType" id="type-to-search" @change="loadMovies()">
         <option selected value="movie">Movies</option>
         <option value="series">Series</option>
     </select>

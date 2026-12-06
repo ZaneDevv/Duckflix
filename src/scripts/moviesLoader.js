@@ -8,6 +8,9 @@ import { ref } from 'vue';
 export let moviesData = ref([]);
 export let movieDetails = ref(undefined);
 
+export let searchingInput = ref("");
+export let searchingType = ref("movie");
+
 export let hasEverythingLoaded = true;
 
 let page = 1;
@@ -24,23 +27,21 @@ let lastType = "";
  */
 export function loadMovies()
 {
-    const searchingInput = document.getElementById("seaching-input").value;
-    const name = searchingInput.trim();
+    const name = searchingInput.value.trim();
+    const type = searchingType.value;
 
-    const searchingType = document.getElementById("type-to-search").value;
-
-    if (lastName !== name || lastType !== searchingType)
+    if (lastName !== name || lastType !== type)
     {
         page = 1;
         moviesData.value = [];
     }
 
     lastName = name;
-    lastType = searchingType;
+    lastType = type;
 
     hasEverythingLoaded = false;
 
-    fetch(`${API_URL}&s=${name}&page=${page++}&type=${searchingType}`)
+    fetch(`${API_URL}&s=${name}&page=${page++}&type=${type}`)
         .then(data => data.json())
         .then(data => {
             for (const cardData of data.Search)
