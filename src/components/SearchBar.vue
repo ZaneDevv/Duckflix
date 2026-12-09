@@ -28,7 +28,7 @@
     CSS
 ------------------------------------------------------------->
 
-<style>
+<style scoped>
     #searcher {
         height: 25px;
         max-width: 500px;

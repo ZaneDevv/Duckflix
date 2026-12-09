@@ -4,7 +4,7 @@
 
 <script>
     import { loadMovieDetails } from "../scripts/moviesLoader.js";
-    import { toggleFavourite, isMovieInFavourites } from "../scripts/favourites.js";
+    import { toggleFavourite, isMovieInFavouritesView } from "../scripts/favourites.js";
 
     // -------------------------------------------------------------------
     // SET UP
@@ -67,7 +67,7 @@
             return {
                 PUBLIC_DIRECTORY,
                 loadMovieDetails,
-                toggleFavourite, isMovieInFavourites,
+                toggleFavourite, isMovieInFavouritesView,
                 limitTitle, capitalizeFirst,
                 setUnknownThumbnailImage
             }
@@ -88,7 +88,7 @@
             <p>{{ capitalizeFirst(type) }} &bull; {{ year }}</p>
 
             <button title="Add to favourites" class="favourite-star" @click.prevent.stop="toggleFavourite(id)">
-                <img :src="`${PUBLIC_DIRECTORY}${isMovieInFavourites(id) ? 'filled_star.svg' : 'star.svg'}`" alt="Favourite button">
+                <img :src="`${PUBLIC_DIRECTORY}${isMovieInFavouritesView(id) ? 'filled_star.svg' : 'star.svg'}`" alt="Favourite button">
             </button>
         </section>
     </article>
@@ -163,14 +163,14 @@
         border: 0;
 
         cursor: pointer;
+
+        &:hover {
+            transform: scale(1.2);
+        }
     }
 
     .favourite-star img {
         width: 100%;
-        height: 100%;
-    }
-
-    .favourite-star:hover {
-        transform: scale(1.2);
+        height: 100%;   
     }
 </style>

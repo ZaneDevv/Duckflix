@@ -137,8 +137,27 @@ export const toggleFavourite = id => (isMovieInFavourites(id) ? removeFavourite 
  * @returns True if the given movie is in favourites, false otherwise
  * @author Álvaro Fernández Barrero
  */
-export function isMovieInFavourites(id)
+function isMovieInFavourites(id)
 {
     const favourites = localStorage.getItem(STORAGE_KEY);
     return areThereMoviesInFavourites(favourites) && favourites.includes(id);
+}
+
+/**
+ * Checks whether the given movie's view is in the favourites section
+ * @param {String} id Movie's ID to check if its view is in the favourites
+ * @returns True if the given movie's view is in favourites, false otherwise
+ * @author Álvaro Fernández Barrero
+ */
+export function isMovieInFavouritesView(id)
+{
+   let found = false;
+   
+   for (let i = 0; !found && i < favouriteMovies.value.length; i++)
+   {
+        console.log(favouriteMovies.value[i]);
+        found = favouriteMovies.value[i].id === id;
+   }
+
+   return found;
 }
