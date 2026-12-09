@@ -154,10 +154,7 @@ export function isMovieInFavouritesView(id)
    let found = false;
    
    for (let i = 0; !found && i < favouriteMovies.value.length; i++)
-   {
-        console.log(favouriteMovies.value[i]);
         found = favouriteMovies.value[i].id === id;
-   }
 
    return found;
 }
