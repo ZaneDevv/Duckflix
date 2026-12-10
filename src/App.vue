@@ -6,19 +6,12 @@
     import CardContainer from "./components/CardContainer.vue";
     import SearchBar from "./components/SearchBar.vue";
     import Details from "./components/Details.vue";
+    import Sections from "./components/Sections.vue";
 
     import { changePage, currentPage, Pages } from "./scripts/page.js";
 
     import { moviesData } from "./scripts/moviesLoader.js";
     import { favouriteMovies } from "./scripts/favourites.js";
-
-    /**
-     * Gets the class name for the given page's button according to if it is activated
-     * @param {Number} targetPage Page to check whether is activated 
-     * @returns The corresponding class name
-     * @author Álvaro Fernández Barrero
-     */
-    const getClassNameForPageSelectors = targetPage => currentPage.value === targetPage ? 'selectedPage' : 'unselectedPage';
 </script>
 
 <!------------------------------------------------------------
@@ -32,13 +25,7 @@
             <SearchBar/>
         </article>
 
-        <nav>
-            <ul>
-                <li v-for="(pageValue, pageName) in Pages">
-                    <button :title="pageName" :class="getClassNameForPageSelectors(pageValue)" @click="changePage(pageValue)">{{ pageName }}</button>
-                </li>
-            </ul>
-        </nav>
+        <Sections :pages="Pages" :currentPage="currentPage" :callback="pageValue => changePage(pageValue)" />
     </header>
     
     <Details/>
@@ -88,38 +75,6 @@
         background-repeat: no-repeat;
 
         vertical-align: middle;
-    }
-
-    header > nav {
-        width: 100%;
-        margin: 0;
-    }
-
-    header > nav ul {
-        list-style: none;
-
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    header > nav button {
-        background-color: transparent;
-        border: 0;
-
-        font-size: 1.5rem;
-
-        width: 100%;
-        height: 35px;
-
-        color: var(--text-primary);
-
-        text-align: center;
-
-        cursor: pointer
-    }
-
-    .selectedPage {
-        border-bottom: 3px solid var(--accent-primary);
     }
 
     @media (min-width: 414px) {
