@@ -1,4 +1,3 @@
-import { API_URL } from '../settings/api.js';
 import { ref } from 'vue';
 
 // ---------------------------------------------------------------------------------------
@@ -41,7 +40,7 @@ export function loadMovies()
 
     hasEverythingLoaded = false;
 
-    fetch(`${API_URL}&s=${name}&page=${page++}&type=${type}`)
+    fetch(`${import.meta.env.VITE_API_KEY}&s=${name}&page=${page++}&type=${type}`)
         .then(data => data.json())
         .then(data => {
             for (const cardData of data.Search)
@@ -70,7 +69,7 @@ export const loadMovieDetails = async id => movieDetails.value = await getMovieD
  * @param {String} id Movie's id to search for 
  * @author Álvaro Fernández Barrero
  */
-export const getMovieDetails = id => fetch(`${API_URL}&i=${id}`)
+export const getMovieDetails = id => fetch(`${import.meta.env.VITE_API_KEY}&i=${id}`)
     .then(data => data.json())
     .then(data => {
         return {
