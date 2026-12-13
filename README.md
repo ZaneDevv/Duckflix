@@ -1,16 +1,23 @@
+![Duckflix Banner](./img/banner.webp)
+
+<div align="center">
+
+    ![Project](https://img.shields.io/badge/project-My%20Duckflix-FFD966?style=flat-square)
+    ![Platform](https://img.shields.io/badge/platform-web-7198E6?style=flat-square)
+    ![Open Source](https://img.shields.io/badge/open%20source-yes-9AD8B1?style=flat-square)
+    ![Purpose](https://img.shields.io/badge/purpose-academic-F2A5A0?style=flat-square)
+    ![Version](https://img.shields.io/badge/version-6.1.1-blue?style=flat-square)
+    ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+
+    **[Try the live application](https://zanedevv.github.io/Duckflix/)**
+
+</div>
+
 # Duckflix
 
 **Duckflix** is a movie-discovery web application built with **Vue.js**. It allows users to search for movies and browse results through a clean, simple, and visually appealing interface.
 
 Movie information is retrieved from an external API, providing movie titles and posters.
-
-## ✨ Features
-
-- 🔍 **Movie Search** — Search for movies by title or keyword.
-- 🎬 **Movie Posters** — Display movie posters in a grid layout.
-- 🌐 **API Integration** — Retrieve movie data from an external API.
-- ⚡ **Fast Performance** — Powered by Vue and Vite.
-- 🎨 **Clean Interface** — Simple design focused on browsing movies.
 
 ## 🛠️ Technologies Used
 
@@ -100,46 +107,3 @@ To preview the production build locally:
 ```bash
 npm run preview
 ```
-
-## 🔮 Future Improvements
-
-Potential features for future development include:
-
-- 🎭 Filter movies by genre.
-- ⭐ Display movie ratings.
-- 📄 Add detailed movie information pages.
-- ❤️ Allow users to save favorite movies.
-- 🎞️ Display movie trailers.
-- 📱 Improve the experience across different screen sizes.
-
-## 📌 Project Status
-
-**Duckflix is currently in development.**
-
-The application currently supports searching for movies and displaying movie information retrieved from an external API.
-
-Additional features may be introduced in future updates.
-
-## 🤝 Contributing
-
-Contributions, suggestions, and improvements are welcome.
-
-To contribute:
-
-1. Fork the repository.
-2. Create a new branch.
-3. Make your changes.
-4. Commit your improvements.
-5. Open a pull request.
-
-## 🙏 Acknowledgments
-
-- [Vue.js](https://vuejs.org/) — Frontend framework.
-- [Vite](https://vite.dev/) — Development and build tooling.
-- The external movie API provider for movie information.
-
----
-
-**🦆 Duckflix — Discover movies, one search at a time.**
-
-*Built with Vue.js and Vite.*
