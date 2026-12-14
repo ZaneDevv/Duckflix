@@ -3,8 +3,7 @@
 ------------------------------------------------------------->
 
 <script>
-    import { loadMovieDetails } from "../scripts/moviesLoader.js";
-    import { toggleFavourite, isMovieInFavouritesView } from "../scripts/favourites.js";
+    import { isMovieInFavouritesView } from "../scripts/favourites.js";
 
     // -------------------------------------------------------------------
     // SET UP
@@ -13,6 +12,7 @@
     export default
     {
         props: ["id", "thumbnail", "title", "type", "year"],
+        emits: ['on-favourites', "on-showing-details"],
 
         setup()
         {
@@ -66,8 +66,7 @@
 
             return {
                 PUBLIC_DIRECTORY,
-                loadMovieDetails,
-                toggleFavourite, isMovieInFavouritesView,
+                isMovieInFavouritesView,
                 limitTitle, capitalizeFirst,
                 setUnknownThumbnailImage
             }
@@ -80,14 +79,14 @@
 ------------------------------------------------------------->
 
 <template>
-    <article :title="title" class="card" @click="loadMovieDetails(id)">
+    <article :title="title" class="card" @click="$emit('on-showing-details')">
         <img :src="thumbnail" :alt="title + '\'s postal'" @error="setUnknownThumbnailImage">
 
         <section>
             <h3>{{ limitTitle(title)}}</h3>
             <p>{{ capitalizeFirst(type) }} &bull; {{ year }}</p>
 
-            <button title="Add to favourites" class="favourite-star" @click.prevent.stop="toggleFavourite(id)">
+            <button title="Add to favourites" class="favourite-star" @click.prevent.stop="$emit('on-favourites')">
                 <img :src="`${PUBLIC_DIRECTORY}${isMovieInFavouritesView(id) ? 'filled_star.svg' : 'star.svg'}`" alt="Favourite button">
             </button>
         </section>

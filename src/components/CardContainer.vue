@@ -6,6 +6,9 @@
     import Card from "./Card.vue";
     import NoDataFound from "./NoDataFound.vue";
 
+    import { loadMovieDetails } from "../scripts/moviesLoader.js";
+    import { toggleFavourite } from "../scripts/favourites.js";
+
     const properties = defineProps(["movies"]);
 </script>
 
@@ -19,6 +22,8 @@
             v-for="movieData of movies"
             :key="movieData.id"
             :id="movieData.id" :thumbnail="movieData.thumbnail" :title="movieData.title" :type="movieData.type" :year="movieData.year"
+            @on-favourites="toggleFavourite(movieData.id)"
+            @on-showing-details="loadMovieDetails(movieData.id)"
         />
     </article>
     <NoDataFound v-else message="No data found!" />
