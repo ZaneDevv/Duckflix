@@ -149,12 +149,4 @@ function isMovieInFavourites(id)
  * @returns True if the given movie's view is in favourites, false otherwise
  * @author Álvaro Fernández Barrero
  */
-export function isMovieInFavouritesView(id)
-{
-   let found = false;
-   
-   for (let i = 0; !found && i < favouriteMovies.value.length; i++)
-        found = favouriteMovies.value[i].id === id;
-
-   return found;
-}
+export const isMovieInFavouritesView = id => favouriteMovies.value.some(data => data.id === id);
