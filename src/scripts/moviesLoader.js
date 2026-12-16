@@ -10,7 +10,7 @@ export let movieDetails = ref(undefined);
 export let searchingInput = ref("");
 export let searchingType = ref("movie");
 
-export let hasEverythingLoaded = true;
+export let hasEverythingLoaded = ref(true);
 
 let page = 1;
 let lastName = "";
@@ -38,7 +38,7 @@ export function loadMovies()
     lastName = name;
     lastType = type;
 
-    hasEverythingLoaded = false;
+    hasEverythingLoaded.value = false;
 
     fetch(`${import.meta.env.VITE_API_KEY}&s=${name}&page=${page++}&type=${type}`)
         .then(data => data.json())
@@ -52,7 +52,7 @@ export function loadMovies()
                     year: cardData.Year
                 });
             
-            hasEverythingLoaded = true;
+            hasEverythingLoaded.value = true;
         })
         .catch(console.warn);
 }

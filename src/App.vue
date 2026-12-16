@@ -10,7 +10,7 @@
 
     import { changePage, currentPage, Pages } from "./scripts/page.js";
 
-    import { moviesData } from "./scripts/moviesLoader.js";
+    import { moviesData, hasEverythingLoaded } from "./scripts/moviesLoader.js";
     import { favouriteMovies } from "./scripts/favourites.js";
 </script>
 
@@ -33,6 +33,8 @@
     <main>
         <CardContainer v-if="currentPage === Pages.Movies" :movies="moviesData" />
         <CardContainer v-else :movies="favouriteMovies" />
+
+        <img v-show="!hasEverythingLoaded" id="loading-bar" alt="Loading animation" src="/public/loader.svg">
     </main>
 
     <footer>
@@ -75,6 +77,15 @@
         background-repeat: no-repeat;
 
         vertical-align: middle;
+    }
+
+    #loading-bar {
+        margin-left: 50%;
+        transform-origin: 50%;
+        transform: translateX(-50%);
+
+        margin-top: 1rem;
+        margin-bottom: 2rem;
     }
 
     @media (min-width: 414px) {
