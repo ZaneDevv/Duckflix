@@ -3,15 +3,12 @@
 ------------------------------------------------------------->
 
 <script setup>
-    import CardContainer from "./components/CardContainer.vue";
+    import { RouterView } from "vue-router";
+
     import SearchBar from "./components/SearchBar.vue";
     import Details from "./components/Details.vue";
-    import Sections from "./components/Sections.vue";
 
-    import { changePage, currentPage, Pages } from "./scripts/page.js";
-
-    import { moviesData, hasEverythingLoaded } from "./scripts/moviesLoader.js";
-    import { favouriteMovies } from "./scripts/favourites.js";
+    import { hasEverythingLoaded } from "./scripts/moviesLoader.js";
 </script>
 
 <!------------------------------------------------------------
@@ -25,15 +22,18 @@
             <SearchBar/>
         </article>
 
-        <Sections :pages="Pages" :currentPage="currentPage" :callback="pageValue => changePage(pageValue)" />
+        <nav class="sections-container">
+            <ul>
+                <li><RouterLink class="section-button" title="Movies" to="/movies">Movies</RouterLink></li>
+                <li><RouterLink class="section-button" title="pageName" to="/favourites">Favourites</RouterLink></li>
+            </ul>
+        </nav>
     </header>
     
     <Details/>
 
     <main>
-        <CardContainer v-if="currentPage === Pages.Movies" :movies="moviesData" />
-        <CardContainer v-else :movies="favouriteMovies" />
-
+        <RouterView/>
         <img v-show="!hasEverythingLoaded" id="loading-bar" alt="Loading animation" src="/public/loader.svg">
     </main>
 
@@ -86,6 +86,55 @@
 
         margin-top: 1rem;
         margin-bottom: 2rem;
+    }
+
+    .sections-container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .sections-container ul {
+        list-style: none;
+
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sections-container ul li {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .section-button {
+        background-color: transparent;
+
+        font-size: 1.5rem;
+
+        width: 100%;
+        height: 35px;
+
+        color: var(--text-primary);
+
+        text-align: center;
+        text-decoration: none;
+
+        cursor: pointer;
+    }
+
+    .section-button:not(.selectedPage) {
+        border: 0;
+    }
+
+    .selectedPage {
+        border: 0;
+        border-bottom: 3px solid var(--accent-active);
+
+        transition: border 100ms ease-in-out;
+
+        &:hover {
+            border-color: var(--accent-hover);
+        }
     }
 
     @media (min-width: 414px) {

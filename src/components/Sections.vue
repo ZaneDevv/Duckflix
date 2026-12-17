@@ -2,33 +2,7 @@
     JAVASCRIPT
 ------------------------------------------------------------->
 
-<script>
-    export default
-    {
-        props: ['pages', 'currentPage', 'callback'],
-
-        setup()
-        {
-            //------------------------------------------------------------
-            // METHODS
-            //------------------------------------------------------------
-
-            /**
-             * Gets the class name for the given page's button according to if it is activated
-             * @param {Number} targetPage Page to check whether is activated 
-             * @returns The corresponding class name
-             * @author Álvaro Fernández Barrero
-             */
-            const getClassNameForPageSelectors = (currentPage, targetPage) => currentPage === targetPage ? 'selectedPage' : 'unselectedPage';
-
-            //------------------------------------------------------------
-            // RETURN
-            //------------------------------------------------------------
-
-            return { getClassNameForPageSelectors };
-        }
-    }
-</script>
+<script></script>
 
 <!------------------------------------------------------------
     HTML
@@ -37,14 +11,8 @@
 <template>
     <nav class="sections-container">
         <ul>
-            <li v-for="(pageValue, pageName) in pages">
-                <button
-                    :title="pageName" :class="getClassNameForPageSelectors(currentPage, pageValue)"
-                    @click="callback(pageValue)"
-                >
-                    {{ pageName }}
-                </button>
-            </li>
+            <li><RouterLink class="section-button" title="Movies" to="/movies">Movies</RouterLink></li>
+            <li><RouterLink class="section-button" title="pageName" to="/favourites">Favourites</RouterLink></li>
         </ul>
     </nav>
 </template>
@@ -66,7 +34,7 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .sections-container button {
+    .section-button {
         background-color: transparent;
 
         font-size: 1.5rem;
@@ -81,7 +49,7 @@
         cursor: pointer;
     }
 
-    .sections-container button:not(.selectedPage) {
+    section-button:not(.selectedPage) {
         border: 0;
     }
 

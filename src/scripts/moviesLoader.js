@@ -21,19 +21,35 @@ let lastType = "";
 // ---------------------------------------------------------------------------------------
 
 /**
+ * Removes the fetched movies and goes back to page 1
+ * @author Álvaro Fernández Barrero
+ */
+function removeFetchedMovies()
+{
+    page = 1;
+    moviesData.value = [];
+}
+
+/**
  * Loads several movie cards with the given name in the searcher input and at next page
  * @author Álvaro Fernández Barrero
  */
 export function loadMovies()
 {
     const name = searchingInput.value.trim();
+
+    if (name.length <= 0)
+    {
+        removeFetchedMovies();
+        hasEverythingLoaded.value = true;
+
+        return;
+    }
+
     const type = searchingType.value;
 
     if (lastName !== name || lastType !== type)
-    {
-        page = 1;
-        moviesData.value = [];
-    }
+        removeFetchedMovies();
 
     lastName = name;
     lastType = type;

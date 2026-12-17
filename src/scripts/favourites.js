@@ -12,9 +12,9 @@ const STORAGE_KEY = "favourites";
 // VARIABLES
 // ---------------------------------------------------------------------------------------
 
-let wasFavouritesLoaded = false;
-
 export let favouriteMovies = ref([]);
+
+let wasFavouritesLoaded = false;
 
 // ---------------------------------------------------------------------------------------
 // METHODS
