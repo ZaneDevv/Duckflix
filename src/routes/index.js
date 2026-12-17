@@ -9,7 +9,7 @@ const router = createRouter({
         {
             path: '/',
             name: '',
-            redirect: to => '/movies'
+            redirect: to => '/favourites'
         },
         {
             path: '/movies',
@@ -20,6 +20,11 @@ const router = createRouter({
             path: '/favourites',
             name: 'Favourites',
             component: Favourites
+        },
+        {
+            path: '/:catchAll(.*)',
+            name: 'Empty',
+            redirect: to => '/'
         }
     ]
 });

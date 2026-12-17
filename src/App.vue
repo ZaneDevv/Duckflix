@@ -122,19 +122,8 @@
         cursor: pointer;
     }
 
-    .section-button:not(.selectedPage) {
-        border: 0;
-    }
-
-    .selectedPage {
-        border: 0;
-        border-bottom: 3px solid var(--accent-active);
-
-        transition: border 100ms ease-in-out;
-
-        &:hover {
-            border-color: var(--accent-hover);
-        }
+    .router-link-exact-active {
+        border-bottom: 0.25rem solid var(--accent-primary);
     }
 
     @media (min-width: 414px) {
